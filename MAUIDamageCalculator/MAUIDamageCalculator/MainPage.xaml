@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIDamageCalculator.MainPage">
+    <ScrollView>
+        <Grid Margin="20">
+            
+            
+            
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+
+
+            <Label Text="Flaming" FontSize="Medium" VerticalOptions="Center" HorizontalOptions="End" SemanticProperties.Description="Here's a flaming checkbox"/>
+            
+            <CheckBox x:Name="Flaming" VerticalOptions="Center" HorizontalOptions="Start" Margin="20,0,0,0" Grid.Column="1" CheckedChanged="Flaming_CheckedChanged" SemanticProperties.Hint="Check this to set the sword flaming"/>
+
+            <Label Text="Magic" FontSize="Medium" VerticalOptions="Center" HorizontalOptions="End" Grid.Column="2" SemanticProperties.Description="Here's a magic checkbox"/>
+
+            <CheckBox x:Name="Magic" VerticalOptions="Center" HorizontalOptions="Start" Margin="20,0,0,0" Grid.Column="3" CheckedChanged="Magic_CheckedChanged" SemanticProperties.Hint="Check this to set the sword magic"/>
+
+            <Button BorderWidth="2" BorderColor="Black" Grid.Row="1" Grid.ColumnSpan="4" Text="Roll for damage" FontSize="Medium" Clicked="Button_Clicked" SemanticProperties.Hint="Press this to roll"/>
+
+            <Label x:Name="Damage" Grid.Row="2" Grid.ColumnSpan="4" Margin="0,20,0,0"
+                BackgroundColor="Black" TextColor="White" FontSize="Large"
+                VerticalTextAlignment="Center" HorizontalTextAlignment="Center" SemanticProperties.Description="Here's the damage you rolled or will roll"/>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

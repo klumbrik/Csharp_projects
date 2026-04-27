@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeeHive.MainPage">
+
+    <ScrollView>
+        <Grid Margin="20" ColumnSpacing="20"  MinimumHeightRequest="400">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="3*"/>
+                <RowDefinition  Height="2*"/>
+            </Grid.RowDefinitions>
+
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+
+            <Label FontSize="Large" Text="Job Assignments" VerticalOptions="Center" HorizontalOptions="Start" Margin="0,0,0,20" />
+
+            <Border Grid.Row="1">
+                <VerticalStackLayout Grid.Row="1">
+                    <Label FontSize="Medium" Text="Bee jobs" Margin="20" HorizontalOptions="Start"/>
+                    <Picker x:Name="JobPicker" Margin="20" FontSize="Medium"/>
+                    <Button x:Name="AssignJobButton" Margin="20" FontSize="Medium" Text="Assign the job to a bee" Clicked="AssignJobButton_Clicked" IsEnabled="{Binding CanAssignWorkers}"/>
+                </VerticalStackLayout>
+            </Border> 
+           
+            
+            
+            
+            <Button Grid.Column="0" Grid.Row="2" Margin="20" x:Name="WorkShiftButton" Text="Work the next shift" FontSize="Large" Clicked="WorkShiftButton_Clicked" IsVisible= "{Binding HiveIsRunning}"/>
+            <Button Grid.Column="0" Grid.Row="2" Margin="20" x:Name="OutOfHoneyButton" Text="The hive is out of honey" 
+                    FontSize="Large" BackgroundColor="Red" Clicked="OutOfHoneyButton_Clicked" IsVisible="{Binding OutOfHoney}"/>
+
+
+            <Label FontSize="Large" Text="Queen's Report" VerticalOptions="Center" HorizontalOptions="Start" Grid.Column="1" Margin="0,0,0,20"/>
+            <Label Grid.RowSpan="2" Grid.Column="1" Grid.Row="1" BackgroundColor="Black" Margin="0,0,0,20" VerticalOptions="FillAndExpand" TextColor="Yellow" x:Name="StatusReport" Padding="10" Text="{Binding StatusReport}"/>
+
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

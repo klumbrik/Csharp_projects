@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PickRandomCardsMAUI.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label Text="How many cards should I pick?" FontSize="18" HorizontalOptions="Center" SemanticProperties.Description="How many cards should I pick?"/>
+
+
+            <Entry Placeholder="Enter the number of cards to pick" x:Name="NumberOfCards" SemanticProperties.Hint="Enter the number of cards to pick"/>
+
+            
+            
+            <Button Text="Pick some cards" x:Name="PickCardsButton" HorizontalOptions="Center" SemanticProperties.Hint="Click this button to apply" Clicked="PickCardsButton_Clicked"/>
+
+            <Label Text="" x:Name="PickedCards" Padding="20" BackgroundColor="DarkBlue" TextColor="White" SemanticProperties.Description="Displays the cards I picked"/>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

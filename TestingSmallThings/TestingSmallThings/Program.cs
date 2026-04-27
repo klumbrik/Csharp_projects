@@ -1,0 +1,1 @@
+﻿NoNew.CreateInstance();

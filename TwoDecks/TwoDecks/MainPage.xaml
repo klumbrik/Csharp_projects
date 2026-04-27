@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mauiCards="clr-namespace:MauiCards"
+             x:Class="TwoDecks.MainPage" BackgroundColor="White">
+    <ContentPage.Resources>
+        <mauiCards:Deck x:Key="LeftDeck"/>
+        <mauiCards:Deck x:Key="RightDeck"/>
+    </ContentPage.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <CollectionView x:Name="LeftCards" BackgroundColor="LightGray" Grid.ColumnSpan="2" ItemsSource="{StaticResource LeftDeck}" SelectionMode="Single"/>
+
+        <CollectionView x:Name="RightCards" BackgroundColor="LightGray" Grid.Column="2" Grid.ColumnSpan="2" ItemsSource="{StaticResource RightDeck}" SelectionMode="Single"/>
+
+        <Label BindingContext="{StaticResource LeftDeck}" FontSize="Small" Text="{Binding Count, StringFormat = 'There are {0} cards in the deck'}" Grid.Row="1" Grid.Column="0"
+            HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+
+        <Label BindingContext="{StaticResource RightDeck}" FontSize="Small" Text="{Binding Count, StringFormat = 'There are {0} cards in the deck'}" Grid.Row="1" Grid.Column="2 "
+               HorizontalOptions="Center" VerticalOptions="Center" TextColor="Black"/>
+
+        <Button Text="Move Selected Card" SemanticProperties.Hint="Moves the selected card from left to right" Clicked="MoveSelected_left" Grid.Row="1" Grid.Column="1" Margin="5"/>
+
+        <Button Text="Shuffle" Clicked="ShuffleDeck_left" SemanticProperties.Hint="Shuffles the left deck" Grid.Row="2" Margin="5"/>
+
+        <Button Text="Reset" Clicked="ResetDeck_left" Grid.Row="3" Margin="5" SemanticProperties.Hint="Resets the left deck"/>
+
+        <Button Text="Sort" Clicked="SortDeck_left" Grid.Row="2" Grid.Column="1" Margin="5" SemanticProperties.Hint="Sorts the left deck"/>
+
+        <Button Text="Clear" Clicked="ClearDeck_left" Grid.Row="3" Grid.Column="1" Margin="5" SemanticProperties.Hint="Clears the left deck"/>
+
+
+
+        <Button Text="Move Selected Card" SemanticProperties.Hint="Moves the selected card from right to left" Clicked="MoveSelected_right" Grid.Row="1" Grid.Column="3" Margin="5"/>
+
+        <Button Text="Shuffle" Clicked="ShuffleDeck_right" Grid.Row="2" SemanticProperties.Hint="Shuffles the right deck" Margin="5" Grid.Column="2" />
+
+        <Button Text="Reset" Clicked="ResetDeck_right" Grid.Row="3" Margin="5" Grid.Column="2" SemanticProperties.Hint="Resets the right deck"/>
+
+        <Button Text="Sort" Clicked="SortDeck_right" Grid.Row="2" Margin="5" Grid.Column="3" SemanticProperties.Hint="Sorts the right deck"/>
+
+        <Button Text="Clear" Clicked="ClearDeck_right" Grid.Row="3" Margin="5" Grid.Column="3" SemanticProperties.Hint="Clears the right deck"/>
+
+    </Grid>
+</ContentPage>

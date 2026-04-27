@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+
+*.user
+*.suo
+*.tmp
+*.log
+
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+.DS_Store
+Thumbs.db
