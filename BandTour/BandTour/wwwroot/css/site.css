@@ -1,0 +1,1146 @@
+
+:root {
+    --background: #050505;
+    --surface: #101010;
+    --surface-light: #191919;
+    --silver: #d4d4d4;
+    --silver-bright: #f5f5f5;
+    --silver-dark: #777777;
+    --pink: #ff2bd6;
+    --green: #b8ff62;
+    --purple: #a49ab7;
+    --text: #eeeeee;
+    --muted: #929292;
+    --border: rgba(220, 220, 220, 0.17);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+main {
+    width: 100%;
+    position: relative;
+}
+
+.navbar,
+footer.border-top {
+    display: none !important;
+}
+
+a {
+    color: inherit;
+}
+
+/* FLOATING METALLIC MUSIC SYMBOLS */
+
+.floating-icons {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.music-icon {
+    position: absolute;
+    display: block;
+    color: var(--silver);
+    opacity: 0.17;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 800;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+    user-select: none;
+    animation: music-float 6s ease-in-out infinite;
+}
+
+.icon-1 {
+    left: 2.5%;
+    top: 12%;
+    color: #dedede;
+    font-size: 38px;
+    animation-delay: -1s;
+}
+
+.icon-2 {
+    left: 4%;
+    top: 34%;
+    color: #858585;
+    font-size: 31px;
+    animation-delay: -3s;
+}
+
+.icon-3 {
+    left: 2%;
+    top: 55%;
+    color: #bcbcbc;
+    font-size: 40px;
+    animation-delay: -2s;
+}
+
+.icon-4 {
+    left: 6%;
+    top: 75%;
+    color: #d7d7d7;
+    font-size: 34px;
+    animation-delay: -4s;
+}
+
+.icon-5 {
+    left: 1.5%;
+    top: 90%;
+    color: #8b8b8b;
+    font-size: 28px;
+    animation-delay: -2.5s;
+}
+
+.icon-6 {
+    left: 7%;
+    top: 22%;
+    color: #d0d0d0;
+    font-size: 25px;
+    animation-delay: -1.5s;
+}
+
+.icon-7 {
+    right: 3%;
+    top: 16%;
+    color: #b8b8b8;
+    font-size: 34px;
+    animation-delay: -2s;
+}
+
+.icon-8 {
+    right: 5%;
+    top: 39%;
+    color: #eeeeee;
+    font-size: 40px;
+    animation-delay: -4s;
+}
+
+.icon-9 {
+    right: 2%;
+    top: 59%;
+    color: #929292;
+    font-size: 42px;
+    animation-delay: -1s;
+}
+
+.icon-10 {
+    right: 6%;
+    top: 80%;
+    color: #c6c6c6;
+    font-size: 34px;
+    animation-delay: -3s;
+}
+
+.icon-11 {
+    right: 7%;
+    top: 27%;
+    color: #888888;
+    font-size: 24px;
+    animation-delay: -2.5s;
+}
+
+.icon-12 {
+    right: 2%;
+    top: 94%;
+    color: #d4d4d4;
+    font-size: 28px;
+    animation-delay: -1.5s;
+}
+
+@keyframes music-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-22px) rotate(8deg);
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 760px;
+    min-height: max(760px, 88vh);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    box-sizing: border-box;
+    padding: 100px 24px 120px;
+    text-align: center;
+    border-bottom: 1px solid #363636;
+    background: radial-gradient( ellipse at 78% 20%, rgba(255, 255, 255, 0.075), transparent 32% ), radial-gradient( ellipse at 18% 78%, rgba(110, 110, 110, 0.11), transparent 40% ), linear-gradient(135deg, #111111, #030303 72%);
+}
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.13;
+        background-image: radial-gradient(#ffffff 0.6px, transparent 0.6px);
+        background-size: 5px 5px;
+        mask-image: linear-gradient( to bottom, black, transparent 90% );
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        z-index: -1;
+        border: 1px solid rgba(255, 255, 255, 0.055);
+        pointer-events: none;
+    }
+
+.ambient-glow {
+    position: absolute;
+    z-index: -1;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+}
+
+.glow-one {
+    top: 5%;
+    right: 8%;
+    background: rgba(210, 210, 210, 0.09);
+}
+
+.glow-two {
+    bottom: 10%;
+    left: 5%;
+    background: rgba(145, 145, 145, 0.08);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1000px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    margin: 0 0 22px;
+    color: var(--silver);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.artist-name {
+    margin: 0;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(4rem, 12vw, 9.5rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    color: #eeeeee;
+    background: linear-gradient( 180deg, #ffffff 0%, #d4d4d4 30%, #777777 52%, #f4f4f4 68%, #a1a1a1 100% );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 0 rgba(255, 255, 255, 0.06));
+}
+
+    .artist-name span {
+        display: block;
+        margin-top: 18px;
+        font-size: 0.63em;
+        letter-spacing: 0.22em;
+        background: linear-gradient( 180deg, #f6f6f6, #929292 52%, #dedede );
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+    }
+
+.hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: min(300px, 70%);
+    margin: 30px auto 0;
+}
+
+    .hero-divider > span:not(.divider-diamond) {
+        height: 1px;
+        flex: 1;
+        background: linear-gradient( 90deg, transparent, #a9a9a9 );
+    }
+
+    .hero-divider > span:last-child:not(.divider-diamond) {
+        background: linear-gradient( 90deg, #a9a9a9, transparent );
+    }
+
+.divider-diamond {
+    color: var(--silver);
+    font-size: 10px;
+}
+
+.tagline {
+    max-width: 600px;
+    margin: 25px auto 0;
+    color: #dedede;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+}
+
+    .tagline span {
+        display: block;
+        color: #999999;
+        font-style: italic;
+    }
+
+.genre-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 25px 0 32px;
+}
+
+    .genre-tags span {
+        padding: 8px 12px;
+        border: 1px solid #515151;
+        background: rgba(255, 255, 255, 0.025);
+        color: #c8c8c8;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+    }
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+    padding: 14px 20px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-size: 0.73rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-3px);
+    }
+
+.btn-primary {
+    background: var(--silver-bright);
+    border-color: var(--silver-bright);
+    color: #050505;
+}
+
+    .btn-primary:hover {
+        background: #c6c6c6;
+        border-color: #c6c6c6;
+        color: #000;
+    }
+
+.btn-outline {
+    background: transparent;
+    border-color: #777777;
+    color: #e0e0e0;
+}
+
+    .btn-outline:hover {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.07);
+        color: #ffffff;
+    }
+
+.hero-note {
+    margin-top: 50px;
+    color: #777777;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.vertical-label {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    color: #777777;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+}
+
+.hero-bottom {
+    position: absolute;
+    right: 5%;
+    bottom: 25px;
+    left: 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #888888;
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+/* SHARED SECTIONS */
+
+.content-section {
+    box-sizing: border-box;
+    padding: 110px max(7%, calc((100% - 1050px) / 2));
+    border-bottom: 1px solid #252525;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+    .section-heading .eyebrow {
+        margin-bottom: 15px;
+    }
+
+    .section-heading h2,
+    .closing-section h2 {
+        margin: 0;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+    }
+
+        .section-heading h2 span,
+        .closing-section h2 span {
+            color: var(--silver-dark);
+        }
+
+/* MUSIC AND MOODS */
+
+.section-description {
+    max-width: 600px;
+    margin: 28px 0 45px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.music-section {
+    background: radial-gradient( ellipse at 80% 30%, rgba(255, 255, 255, 0.035), transparent 45% ), #0b0b0b;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mood-card {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding: 25px;
+    border: 1px solid #333333;
+    border-radius: 0;
+    background: linear-gradient( 145deg, #171717, #0b0b0b );
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+    .mood-card:hover {
+        transform: translateY(-4px);
+        border-color: #a4a4a4;
+    }
+
+.mood-energy {
+    border-top: 2px solid #e0e0e0;
+}
+
+.mood-dream {
+    border-top: 2px solid #777777;
+}
+
+.mood-future {
+    border-top: 2px solid #bcbcbc;
+}
+
+.mood-number {
+    margin-bottom: auto;
+    color: #a5a5a5;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.mood-symbol {
+    margin-top: 25px;
+    color: #777777;
+    font-size: 2.6rem;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.09);
+}
+
+.mood-card h3 {
+    margin: 20px 0 10px;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+}
+
+.mood-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* TOUR DATES */
+
+.tour-section {
+    background: #070707;
+}
+
+.tour-list {
+    margin-top: 40px;
+}
+
+.tour-card {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 25px;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 24px;
+    border: 1px solid #2e2e2e;
+    border-radius: 0;
+    background: linear-gradient( 100deg, #111111, #090909 );
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+    .tour-card:hover {
+        border-color: #8b8b8b;
+        background: #151515;
+    }
+
+.tour-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    color: #858585;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+    .tour-date strong {
+        color: #eeeeee;
+        font-size: 2.1rem;
+        line-height: 1.1;
+    }
+
+.tour-info h3 {
+    margin: 0 0 7px;
+    font-size: 1.2rem;
+}
+
+.tour-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.ticket-btn {
+    white-space: nowrap;
+}
+
+.tour-disclaimer {
+    margin-top: 25px;
+    color: #777777;
+    font-size: 0.8rem;
+}
+
+/* CLOSING SECTION */
+
+.closing-section {
+    box-sizing: border-box;
+    padding: 110px 24px;
+    text-align: center;
+    background: radial-gradient( ellipse at center, rgba(200, 200, 200, 0.055), transparent 65% ), #0a0a0a;
+}
+
+    .closing-section .eyebrow {
+        margin-bottom: 25px;
+    }
+
+    .closing-section > p:last-of-type {
+        margin: 25px 0 0;
+        color: var(--muted);
+        line-height: 1.8;
+    }
+
+.closing-mark {
+    margin-top: 55px;
+    color: #4c4c4c;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.5em;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .hero {
+        min-height: 720px;
+        min-height: 88svh;
+        padding: 100px 22px;
+    }
+
+        .hero::after {
+            inset: 10px;
+        }
+
+    .artist-name {
+        font-size: clamp(3.4rem, 15vw, 6rem);
+    }
+
+    .vertical-label {
+        display: none;
+    }
+
+    .hero-bottom {
+        font-size: 0.5rem;
+        letter-spacing: 0.07em;
+    }
+
+    .content-section {
+        padding: 75px 24px;
+    }
+
+    .mood-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-card {
+        min-height: 210px;
+    }
+
+    .tour-card {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .ticket-btn {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .music-icon {
+        font-size: 22px;
+        opacity: 0.12;
+    }
+
+    .icon-3,
+    .icon-5,
+    .icon-6,
+    .icon-9,
+    .icon-11,
+    .icon-12 {
+        display: none;
+    }
+
+    .icon-1,
+    .icon-4 {
+        left: 1%;
+    }
+
+    .icon-2,
+    .icon-7,
+    .icon-8,
+    .icon-10 {
+        right: 1%;
+    }
+}
+
+@media (max-width: 380px) {
+    .artist-name {
+        font-size: 3rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-note {
+        font-size: 0.58rem;
+        line-height: 1.8;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .music-icon {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+    /* MARATIK BEATS — TICKET DETAILS */
+
+    .ticket-page {
+        min-height: 75vh;
+        padding: 5rem 1.5rem;
+        background: #080808;
+        color: #e5e5e5;
+    }
+
+    .ticket-panel {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid #454545;
+        background: linear-gradient(145deg, #171717, #090909 65%);
+        box-shadow: 12px 12px 0 #242424;
+    }
+
+        .ticket-panel h1 {
+            margin: 0.5rem 0;
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 0.95;
+            font-weight: 900;
+            letter-spacing: -0.07em;
+            text-transform: uppercase;
+        }
+
+    .ticket-page .eyebrow {
+        color: #999;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+    }
+
+    .ticket-date {
+        margin-top: 1.5rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .ticket-venue,
+    .ticket-description {
+        color: #aaa;
+    }
+
+    .ticket-description {
+        max-width: 600px;
+        margin: 2rem 0;
+        line-height: 1.8;
+    }
+
+    .ticket-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 3rem 0 1.5rem;
+    }
+
+    .ticket-option {
+        padding: 1.5rem;
+        border: 1px solid #555;
+        background: #101010;
+    }
+
+        .ticket-option h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+        }
+
+    .ticket-price {
+        margin: 1.5rem 0;
+        font-size: 2.5rem;
+        font-weight: 800;
+    }
+
+    .ticket-option .btn {
+        display: inline-block;
+        max-width: 100%;
+        border-radius: 0;
+        border: 1px solid #ddd;
+        padding: 0.8rem 1rem;
+        background: #ddd;
+        color: #080808;
+        font-weight: 900;
+        text-decoration: none;
+        letter-spacing: 0.04em;
+    }
+
+        .ticket-option .btn:hover {
+            background: #999;
+            border-color: #999;
+        }
+
+    .demo-note {
+        margin: 2rem 0;
+        color: #888;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+    }
+
+    .back-link {
+        color: #ddd;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+        .back-link:hover {
+            color: #999;
+        }
+
+    @media (max-width: 650px) {
+        .ticket-options {
+            grid-template-columns: 1fr;
+        }
+
+        .ticket-page {
+            padding: 3rem 1rem;
+        }
+    }
+
+
+    /* MARATIK BEATS — BOOKING FORM */
+
+    .booking-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+
+        .booking-field label {
+            color: #aaa;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+        }
+
+        .booking-field input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #555;
+            border-radius: 0;
+            background: #090909;
+            color: #eee;
+            font: inherit;
+        }
+
+            .booking-field input:focus {
+                outline: 2px solid #ccc;
+                outline-offset: 2px;
+            }
+
+    .field-error,
+    .validation-errors {
+        color: #ff7777;
+        font-size: 0.9rem;
+    }
+
+    .booking-submit {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 0;
+        background: #ddd;
+        color: #080808;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+    }
+
+        .booking-submit:hover {
+            background: #aaa;
+            border-color: #aaa;
+        }
+
+
+    /* MARATIK BEATS — BOOKING CONFIRMATION */
+
+    .confirmation-mark {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 2rem 0;
+        border: 1px solid #aaa;
+        border-radius: 50%;
+        color: #eee;
+        font-size: 2rem;
+    }
+
+    .confirmation-details {
+        margin: 2rem 0;
+        border-top: 1px solid #444;
+    }
+
+        .confirmation-details > div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+    .detail-label {
+        color: #888;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+    }
+
+    .confirmation-details strong {
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .reference-code {
+        font-family: monospace;
+        letter-spacing: 0.15em;
+    }
+
+    .confirmation-total strong {
+        font-size: 1.5rem;
+    }
+
+    .confirmation-home {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+        .confirmation-details > div {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .confirmation-details strong {
+            text-align: left;
+        }
+    }
+
+
+    /* ========================================
+   MARATIK BEATS — NEON PINK CHROME ACCENTS
+   ======================================== */
+
+    :root {
+        --pink: #ff2bd6;
+        --pink-glow: rgba(255, 43, 214, 0.28);
+    }
+
+    /* Highlighted section titles */
+    .section-heading h2 span,
+    .closing-section h2 span {
+        color: var(--pink);
+        text-shadow: 0 0 18px var(--pink-glow);
+    }
+
+    /* Small labels and after-hours tagline */
+    .eyebrow,
+    .tagline span {
+        color: var(--pink);
+    }
+
+    /* Neon detail between the artist name and tagline */
+    .divider-diamond {
+        color: var(--pink);
+        text-shadow: 0 0 10px var(--pink);
+    }
+
+    .hero-divider > span:not(.divider-diamond) {
+        background: linear-gradient( 90deg, transparent, var(--pink) );
+    }
+
+    .hero-divider > span:last-child:not(.divider-diamond) {
+        background: linear-gradient( 90deg, var(--pink), transparent );
+    }
+
+    /* Genre tags */
+    .genre-tags span {
+        border-color: rgba(255, 43, 214, 0.4);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .genre-tags span:hover {
+            border-color: var(--pink);
+            box-shadow: 0 0 12px var(--pink-glow);
+        }
+
+    /* Tour dates and card accents */
+    .tour-date strong {
+        color: var(--pink);
+        text-shadow: 0 0 12px var(--pink-glow);
+    }
+
+    .tour-card:hover {
+        border-color: var(--pink);
+        box-shadow: 0 0 18px rgba(255, 43, 214, 0.08);
+    }
+
+    /* Mood cards */
+    .mood-energy,
+    .mood-dream,
+    .mood-future {
+        border-top-color: var(--pink);
+    }
+
+    .mood-card:hover {
+        border-color: var(--pink);
+    }
+
+    /* Outline buttons */
+    .btn-outline {
+        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+        .btn-outline:hover {
+            border-color: var(--pink);
+            background: rgba(255, 43, 214, 0.07);
+            color: var(--pink);
+            box-shadow: 0 0 16px var(--pink-glow);
+        }
+
+    /* Keyboard focus — visible and accessible */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: 2px solid var(--pink);
+        outline-offset: 4px;
+    }
+
+    /* Ticket pages */
+    .ticket-option {
+        border-color: rgba(255, 43, 214, 0.35);
+    }
+
+        .ticket-option .btn,
+        .booking-submit {
+            border-color: var(--pink);
+            background: var(--pink);
+            color: #080808;
+        }
+
+            .ticket-option .btn:hover,
+            .booking-submit:hover {
+                border-color: #ff8bea;
+                background: #ff8bea;
+                box-shadow: 0 0 18px var(--pink-glow);
+            }
+
+    /* Confirmation details */
+    .confirmation-mark {
+        border-color: var(--pink);
+        color: var(--pink);
+        box-shadow: 0 0 18px var(--pink-glow);
+    }
+
+    .reference-code {
+        color: var(--pink);
+    }
+
+
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-image {
+    position: absolute;
+    left: -35%;
+    bottom: -25%;
+    width: 80%;
+    height: auto;
+    max-width: 1100px;
+    max-height: none;
+    object-fit: contain;
+    object-position: bottom left;
+    opacity: 0.95;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 760px) {
+    .hero-image {
+        width: 120%;
+        left: -15%;
+        bottom: 0;
+        opacity: 0.4;
+    }
+}
+
+
+
+
+}

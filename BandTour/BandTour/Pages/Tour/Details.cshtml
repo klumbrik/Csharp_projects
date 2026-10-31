@@ -1,0 +1,75 @@
+﻿@page "{id}"
+@model MaratikBeats.Pages.Tour.DetailsModel
+
+@{
+    ViewData["Title"] = Model.Concert is null
+        ? "Concert Not Found"
+        : $"Maratik Beats — {Model.Concert.City}";
+}
+
+<main class="ticket-page">
+    @if (Model.Concert is null)
+    {
+        <section class="ticket-panel">
+            <p class="eyebrow">404 — SIGNAL LOST</p>
+            <h1>CONCERT NOT FOUND</h1>
+            <p>That destination isn't on our tour list.</p>
+            <a class="btn btn-primary" asp-page="/Index">
+                BACK TO HOME
+            </a>
+        </section>
+    }
+    else
+    {
+        <section class="ticket-panel">
+            <p class="eyebrow">MARATIK BEATS / LIVE TOUR 2027</p>
+
+            <h1>@Model.Concert.City</h1>
+
+            <p class="ticket-date">@Model.Concert.Date</p>
+            <p class="ticket-venue">@Model.Concert.Venue</p>
+
+            <p class="ticket-description">
+                @Model.Concert.Description
+            </p>
+
+            <div class="ticket-options">
+                <article class="ticket-option">
+                    <p class="eyebrow">GENERAL ADMISSION</p>
+                    <h2>STANDARD</h2>
+                    <p class="ticket-price">
+                        €@Model.Concert.StandardPrice
+                    </p>
+                    <a class="btn btn-primary"
+                       asp-page="/Tickets/Buy"
+                       asp-route-id="@Model.Concert.City.ToLower()"
+                       asp-route-type="standard">
+                        SELECT STANDARD
+                    </a>
+                </article>
+
+                <article class="ticket-option">
+                    <p class="eyebrow">PRIORITY EXPERIENCE</p>
+                    <h2>VIP</h2>
+                    <p class="ticket-price">
+                        €@Model.Concert.VipPrice
+                    </p>
+                    <a class="btn btn-primary"
+                       asp-page="/Tickets/Buy"
+                       asp-route-id="@Model.Concert.City.ToLower()"
+                       asp-route-type="vip">
+                        SELECT VIP
+                    </a>
+                </article>
+            </div>
+
+            <p class="demo-note">
+                DEMO WEBSITE — NO REAL TICKETS OR PAYMENTS.
+            </p>
+
+            <a asp-page="/Index" class="back-link">
+                ← BACK TO TOUR
+            </a>
+        </section>
+    }
+</main>

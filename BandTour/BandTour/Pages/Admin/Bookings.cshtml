@@ -1,0 +1,81 @@
+﻿@page
+@model MaratikBeats.Pages.Admin.BookingsModel
+
+@{
+    ViewData["Title"] = "Admin — Bookings";
+}
+
+<main class="content-section">
+    <div class="section-heading">
+        <p class="eyebrow">ADMINISTRATION / BOOKINGS</p>
+        <h1>ALL <span>BOOKINGS.</span></h1>
+    </div>
+
+    <p class="section-description">
+        View all ticket bookings recorded by Maratik Beats.
+    </p>
+
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr>
+                    <th style="padding: 12px;">Reference</th>
+                    <th style="padding: 12px;">Customer</th>
+                    <th style="padding: 12px;">Email</th>
+                    <th style="padding: 12px;">Concert</th>
+                    <th style="padding: 12px;">Ticket</th>
+                    <th style="padding: 12px;">Qty</th>
+                    <th style="padding: 12px;">Total</th>
+                    <th style="padding: 12px;">Booked At (UTC)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Bookings.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" style="padding: 20px;">
+                            No bookings have been made yet.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var booking in Model.Bookings)
+                    {
+                        <tr>
+                            <td style="padding: 12px;">
+                                @booking.Reference
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.FullName
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.Email
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.City
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.TicketType
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.Quantity
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.Total.ToString("C")
+                            </td>
+                            <td style="padding: 12px;">
+                                @booking.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p style="margin-top: 24px;">
+        Total bookings: <strong>@Model.Bookings.Count</strong>
+    </p>
+</main>

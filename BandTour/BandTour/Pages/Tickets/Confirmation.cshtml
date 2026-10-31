@@ -1,0 +1,61 @@
+﻿@page
+@model MaratikBeats.Pages.Tickets.ConfirmationModel
+
+@{
+    ViewData["Title"] = "Booking Confirmed";
+}
+
+<main class="ticket-page">
+    <section class="ticket-panel confirmation-panel">
+        <p class="eyebrow">MARATIK BEATS / BOOKING SYSTEM</p>
+
+        <div class="confirmation-mark" aria-hidden="true">✓</div>
+
+        <h1>YOU'RE ON THE LIST.</h1>
+
+        <p class="ticket-description">
+            Your demo booking has been saved successfully.
+            No payment was taken and no real ticket was issued.
+        </p>
+
+        <div class="confirmation-details">
+            <div>
+                <span class="detail-label">BOOKING REFERENCE</span>
+                <strong class="reference-code">@Model.Booking!.Reference</strong>
+            </div>
+
+            <div>
+                <span class="detail-label">NAME</span>
+                <strong>@Model.Booking.FullName</strong>
+            </div>
+
+            <div>
+                <span class="detail-label">DESTINATION</span>
+                <strong>@Model.Booking.City</strong>
+            </div>
+
+            <div>
+                <span class="detail-label">TICKET TYPE</span>
+                <strong>@Model.Booking.TicketType</strong>
+            </div>
+
+            <div>
+                <span class="detail-label">QUANTITY</span>
+                <strong>@Model.Booking.Quantity</strong>
+            </div>
+
+            <div class="confirmation-total">
+                <span class="detail-label">DEMO TOTAL</span>
+                <strong>€@Model.Booking.Total.ToString("0.00")</strong>
+            </div>
+        </div>
+
+        <p class="demo-note">
+            SIMULATION ONLY — THIS IS NOT AN ADMISSION TICKET.
+        </p>
+
+        <a asp-page="/Index" class="booking-submit confirmation-home">
+            RETURN TO MARATIK BEATS
+        </a>
+    </section>
+</main>

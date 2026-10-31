@@ -1,0 +1,199 @@
+﻿@page
+@model MaratikBeats.Pages.IndexModel
+@{
+    ViewData["Title"] = "Maratik Beats";
+}
+
+<main>
+    <div class="floating-icons" aria-hidden="true">
+        <span class="music-icon icon-1">♫</span>
+        <span class="music-icon icon-2">⌁</span>
+        <span class="music-icon icon-3">▥</span>
+        <span class="music-icon icon-4">♪</span>
+        <span class="music-icon icon-5">▤</span>
+        <span class="music-icon icon-6">◉</span>
+        <span class="music-icon icon-7">♬</span>
+        <span class="music-icon icon-8">♫</span>
+        <span class="music-icon icon-9">▣</span>
+        <span class="music-icon icon-10">♩</span>
+        <span class="music-icon icon-11">◉</span>
+        <span class="music-icon icon-12">♪</span>
+    </div>
+
+    <section class="hero">
+        <div class="ambient-glow glow-one"></div>
+        <div class="ambient-glow glow-two"></div>
+
+        <div class="hero-content">
+            <p class="eyebrow">INDEPENDENT SOUND / NO RULES</p>
+
+            <h1 class="artist-name">
+                MARATIK
+                <span>BEATS</span>
+            </h1>
+
+            <img src="~/images/hero.png"
+                 alt=""
+                 class="hero-image" />
+
+            <div class="hero-divider">
+                <span></span>
+                <span class="divider-diamond">◆</span>
+                <span></span>
+            </div>
+
+            <p class="tagline">
+                Electronic sounds. Rap attitude.
+                <span>Romantic after-hours.</span>
+            </p>
+
+            <div class="genre-tags">
+                <span>808 / BASS</span>
+                <span>RAP / BARS</span>
+                <span>AFTER HOURS</span>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#tour" class="btn btn-primary">
+                    TOUR DATES <span aria-hidden="true">↗</span>
+                </a>
+
+                <a href="#music" class="btn btn-outline">
+                    EXPLORE THE SOUND
+                </a>
+            </div>
+
+            <p class="hero-note">
+                FOR THE NIGHTS YOU DON'T WANT TO END.
+            </p>
+        </div>
+
+        <div class="vertical-label">
+            MB / AUDIO DIVISION
+        </div>
+
+        <div class="hero-bottom">
+            <span>ELECTRONIC MUSIC × RAP</span>
+            <span>EST. IN SOUND / MMXXVI</span>
+        </div>
+    </section>
+
+    <section id="music" class="content-section music-section">
+        <div class="section-heading">
+            <p class="eyebrow">01 — SONIC IDENTITY</p>
+            <h2>ONE SOUND.<br /><span>MANY MOODS.</span></h2>
+        </div>
+
+        <p class="section-description">
+            Heavy bass when the city wakes up.
+            Melodies for the ride home.
+            Words for everything you never said.
+        </p>
+
+        <div class="mood-grid">
+            <article class="mood-card mood-energy">
+                <span class="mood-number">01 / ENERGY</span>
+                <div class="mood-symbol">▥</div>
+                <h3>TURN IT UP.</h3>
+                <p>808s, hard drums, and unapologetic bars.</p>
+            </article>
+
+            <article class="mood-card mood-dream">
+                <span class="mood-number">02 / AFTER HOURS</span>
+                <div class="mood-symbol">◉</div>
+                <h3>STAY A LITTLE.</h3>
+                <p>Floating synths, late-night thoughts, and romance.</p>
+            </article>
+
+            <article class="mood-card mood-future">
+                <span class="mood-number">03 / EXPERIMENT</span>
+                <div class="mood-symbol">♫</div>
+                <h3>BREAK THE LOOP.</h3>
+                <p>Electronic textures without the genre rules.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="tour" class="content-section tour-section">
+        <div class="section-heading">
+            <p class="eyebrow">02 — LIVE TRANSMISSION</p>
+            <h2>THE NEXT <span>CHAPTER.</span></h2>
+        </div>
+
+        <div class="tour-list">
+            <article class="tour-card">
+                <div class="tour-date">
+                    <span>JUN</span>
+                    <strong>12</strong>
+                    <span>2027</span>
+                </div>
+
+                <div class="tour-info">
+                    <h3>Tbilisi, Georgia</h3>
+                    <p>Electric Garden Festival</p>
+                </div>
+
+
+                <a asp-page="/Tour/Details"
+                   asp-route-id="tbilisi"
+                   class="btn btn-outline ticket-btn">
+                    TICKETS <span aria-hidden="true">↗</span>
+                </a>
+
+            </article>
+
+            <article class="tour-card">
+                <div class="tour-date">
+                    <span>JUN</span>
+                    <strong>19</strong>
+                    <span>2027</span>
+                </div>
+
+                <div class="tour-info">
+                    <h3>Berlin, Germany</h3>
+                    <p>Neon Nights Club</p>
+                </div>
+
+
+                <a asp-page="/Tour/Details"
+                   asp-route-id="berlin"
+                   class="btn btn-outline ticket-btn">
+                    TICKETS <span aria-hidden="true">↗</span>
+                </a>
+
+            </article>
+
+            <article class="tour-card">
+                <div class="tour-date">
+                    <span>JUN</span>
+                    <strong>26</strong>
+                    <span>2027</span>
+                </div>
+
+                <div class="tour-info">
+                    <h3>Prague, Czechia</h3>
+                    <p>Future Sound Arena</p>
+                </div>
+
+
+                <a asp-page="/Tour/Details"
+                   asp-route-id="prague"
+                   class="btn btn-outline ticket-btn">
+                    TICKETS <span aria-hidden="true">↗</span>
+                </a>
+
+            </article>
+        </div>
+
+        <p class="tour-disclaimer">
+            Fictional tour dates for our demo website.
+        </p>
+    </section>
+
+    <section class="closing-section">
+        <p class="eyebrow">03 — END OF TRANSMISSION</p>
+        <h2>FEEL <span>EVERYTHING.</span></h2>
+        <p>Maratik Beats — music for every version of you.</p>
+        <div class="closing-mark">M / B</div>
+    </section>
+</main>
